@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Science — ResearchSat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="stylesheet" href="/src/styles.css" />
+<style>
+  /* mechanism cards with diagrams */
+  .mech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+  .mech {
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 1fr 180px;
+    gap: 24px;
+    align-items: start;
+  }
+  .mech .num {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .mech h3 {
+    font-family: var(--f-serif);
+    font-weight: 400;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin: 0 0 14px 0;
+  }
+  .mech p { margin: 0; font-size: 15px; color: var(--ink-2); }
+  .mech .figure {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    position: relative;
+  }
+  @media (max-width: 800px) {
+    .mech-grid { grid-template-columns: 1fr; }
+    .mech { grid-template-columns: 1fr; }
+    .mech .figure { width: 140px; }
+  }
+
+  /* research area cards */
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .areas > div {
+    background: var(--paper);
+    padding: 28px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: background 0.18s;
+  }
+  .areas > div:hover { background: var(--paper-2); }
+  .areas .ico { width: 48px; height: 48px; }
+  .areas h4 {
+    font-family: var(--f-serif);
+    font-weight: 400;
+    font-size: 24px;
+    letter-spacing: -0.015em;
+    margin: 0;
+    line-height: 1.1;
+  }
+  .areas p { font-size: 14px; color: var(--ink-2); margin: 0; }
+  @media (max-width: 900px) { .areas { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .areas { grid-template-columns: 1fr; } }
+
+  /* questions list */
+  .q-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .q-list .q {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 24px;
+    align-items: baseline;
+    padding: 32px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .q-list .q:last-child { border-bottom: 1px solid var(--rule); }
+  .q-list .q .qn {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+  }
+  .q-list .q .qt {
+    font-family: var(--f-serif);
+    font-weight: 380;
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .q-list .q .qmark {
+    font-family: var(--f-serif);
+    font-size: 56px;
+    line-height: 0.6;
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 380;
+  }
+  @media (max-width: 700px) {
+    .q-list .q { grid-template-columns: 1fr; }
+    .q-list .q .qmark { display: none; }
+  }
+</style>
+</head>
+<body data-screen-label="04 Science">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img src="/src/assets/logo-icon.svg" class="brand-mark" alt="ResearchSat Logo" />
+      <span><b>ResearchSat</b><span class="sep"> / </span><small>EST. ADELAIDE</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="missions.html">Missions</a>
+      <a href="science.html" class="is-current">Science</a>
+      <a href="company.html">Company</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="contact.html" class="btn btn-sm">Start a Project <span class="arrow">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-marker">
+    <span>RSAT // 004 — SCIENCE</span>
+    <div class="right">
+      <span>FOUR MECHANISMS</span>
+      <span>SIX RESEARCH AREAS</span>
+      <span style="color: var(--accent);">● HONEST POSITIONING</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Why microgravity is a useful research environment</span>
+        <h1 class="display h1" style="margin-top: 24px;">
+          Why study<br/>
+          biology and<br/>
+          materials in<br/>
+          <em>microgravity?</em>
+        </h1>
+      </div>
+      <div class="hero-meta">
+        <p class="lede" style="margin: 0;">
+          Removing gravity-driven forces — sedimentation, buoyancy, convection — exposes physical behaviours that gravity normally hides on Earth.
+        </p>
+        <div class="hair-rule" style="margin: 8px 0;"></div>
+        <p class="small" style="font-family: var(--f-serif); font-size: 17px; font-style: italic; color: var(--ink-2); line-height: 1.4;">
+          “Microgravity is not magic. It is a research environment.” — A short, honest framing of what space-based research can and cannot do.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== THE SIMPLE SCIENCE — 4 MECHANISMS ============== -->
+<section style="border-top: 1px solid var(--rule);">
+  <div class="container">
+    <div class="section-head">
+      <div class="meta">
+        <span class="section-num">§ 02 / MECHANISMS</span>
+        <span class="eyebrow">The simple science</span>
+      </div>
+      <h2 class="display h2">Microgravity changes the <em>physical environment</em> around cells, fluids, crystals, and materials.</h2>
+    </div>
+
+    <div class="mech-grid">
+      <!-- 01 sedimentation -->
+      <div class="mech">
+        <div>
+          <div class="num">MECH-01</div>
+          <h3>Less sedimentation.</h3>
+          <p>Particles, cells, and crystals do not settle the same way. Suspensions stay suspended for longer. Phase separation slows or stops. Sample distributions can become genuinely uniform.</p>
+        </div>
+        <div class="figure">
+          <svg viewBox="0 0 180 180" style="width:100%; height:100%;">
+            <rect x="40" y="20" width="100" height="140" fill="none" stroke="#5A554A" stroke-width="1" rx="3"/>
+            <g fill="#C54A2C">
+              <circle cx="60" cy="40" r="2.5"/>
+              <circle cx="90" cy="60" r="3"/>
+              <circle cx="120" cy="50" r="2.5"/>
+              <circle cx="75" cy="85" r="3"/>
+              <circle cx="105" cy="95" r="2.5"/>
+              <circle cx="65" cy="115" r="3"/>
+              <circle cx="110" cy="130" r="2.5"/>
+              <circle cx="85" cy="140" r="3"/>
+            </g>
+            <text x="90" y="175" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5A554A" letter-spacing="1.5">SUSPENDED · µG</text>
+          </svg>
+        </div>
+      </div>
+      <!-- 02 convection -->
+      <div class="mech">
+        <div>
+          <div class="num">MECH-02</div>
+          <h3>Less buoyancy-driven convection.</h3>
+          <p>Fluids mix and transport material differently. Without buoyancy-driven flows, mass transfer becomes dominated by diffusion — slower, more controlled, and easier to model.</p>
+        </div>
+        <div class="figure">
+          <svg viewBox="0 0 180 180" style="width:100%; height:100%;">
+            <g fill="none" stroke="#5A554A" stroke-width="1">
+              <path d="M 30 90 Q 60 60 90 90 T 150 90"/>
+              <path d="M 30 60 Q 60 30 90 60 T 150 60"/>
+              <path d="M 30 120 Q 60 90 90 120 T 150 120"/>
+            </g>
+            <g stroke="#C54A2C" stroke-width="1.5" fill="none">
+              <line x1="30" y1="90" x2="150" y2="90"/>
+              <line x1="30" y1="60" x2="150" y2="60"/>
+              <line x1="30" y1="120" x2="150" y2="120"/>
+            </g>
+            <text x="90" y="160" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5A554A" letter-spacing="1.5">DIFFUSION DOMINATES</text>
+          </svg>
+        </div>
+      </div>
+      <!-- 03 crystal growth -->
+      <div class="mech">
+        <div>
+          <div class="num">MECH-03</div>
+          <h3>Different crystal growth.</h3>
+          <p>Proteins and materials can form different structures. Crystals grown in microgravity often show fewer defects, larger habits, and improved diffraction quality — useful for structural biology.</p>
+        </div>
+        <div class="figure">
+          <svg viewBox="0 0 180 180" style="width:100%; height:100%;">
+            <g fill="none" stroke="#C54A2C" stroke-width="1.2">
+              <polygon points="90,40 130,70 130,110 90,140 50,110 50,70"/>
+              <polygon points="90,55 120,75 120,105 90,125 60,105 60,75"/>
+              <line x1="90" y1="40" x2="90" y2="55"/>
+              <line x1="130" y1="70" x2="120" y2="75"/>
+              <line x1="130" y1="110" x2="120" y2="105"/>
+              <line x1="90" y1="140" x2="90" y2="125"/>
+              <line x1="50" y1="110" x2="60" y2="105"/>
+              <line x1="50" y1="70" x2="60" y2="75"/>
+            </g>
+            <text x="90" y="165" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5A554A" letter-spacing="1.5">LARGER, CLEANER CRYSTAL</text>
+          </svg>
+        </div>
+      </div>
+      <!-- 04 biological response -->
+      <div class="mech">
+        <div>
+          <div class="num">MECH-04</div>
+          <h3>Changed biological response.</h3>
+          <p>Cells and microbes may express different behaviours under altered mechanical conditions — gene expression, morphology, growth kinetics, and stress responses can all shift.</p>
+        </div>
+        <div class="figure">
+          <svg viewBox="0 0 180 180" style="width:100%; height:100%;">
+            <g fill="none" stroke="#5A554A" stroke-width="1">
+              <circle cx="60" cy="90" r="22"/>
+              <circle cx="60" cy="90" r="6" fill="#5A554A"/>
+            </g>
+            <g fill="none" stroke="#C54A2C" stroke-width="1.3">
+              <ellipse cx="125" cy="90" rx="28" ry="20" transform="rotate(20 125 90)"/>
+              <circle cx="118" cy="86" r="5" fill="#C54A2C"/>
+              <circle cx="132" cy="94" r="4" fill="#C54A2C"/>
+            </g>
+            <text x="60" y="135" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5A554A" letter-spacing="1.5">1 G</text>
+            <text x="125" y="135" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#C54A2C" letter-spacing="1.5">µG</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== RESEARCH AREAS ============== -->
+<section style="background: var(--paper-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);">
+  <div class="container">
+    <div class="section-head">
+      <div class="meta">
+        <span class="section-num">§ 03 / DOMAINS</span>
+        <span class="eyebrow">Research areas</span>
+      </div>
+      <h2 class="display h2">Six domains where <em>microgravity</em> meaningfully changes the experiment.</h2>
+    </div>
+
+    <div class="areas">
+      <div>
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#C54A2C" stroke-width="1.2">
+          <polygon points="24,8 38,18 38,32 24,42 10,32 10,18"/>
+          <polygon points="24,16 32,21 32,29 24,34 16,29 16,21"/>
+        </svg>
+        <h4>Protein crystallisation</h4>
+        <p>Larger, more ordered crystals with improved diffraction — useful for structural biology and drug design.</p>
+      </div>
+      <div>
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#C54A2C" stroke-width="1.2">
+          <ellipse cx="24" cy="24" rx="14" ry="8"/>
+          <ellipse cx="24" cy="24" rx="8" ry="14"/>
+          <circle cx="24" cy="24" r="2" fill="#C54A2C"/>
+        </svg>
+        <h4>Biologics &amp; formulation</h4>
+        <p>Aggregation, phase behaviour, and stability of complex biologic formulations under reduced gravity-driven mixing.</p>
+      </div>
+      <div>
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#C54A2C" stroke-width="1.2">
+          <circle cx="18" cy="24" r="10"/>
+          <circle cx="32" cy="22" r="6"/>
+          <circle cx="28" cy="34" r="4"/>
+          <circle cx="28" cy="34" r="4"/>
+        </svg>
+        <h4>Cell &amp; tissue models</h4>
+        <p>Spheroid and organoid behaviour under altered mechanical conditions — proliferation, differentiation, drug response.</p>
+      </div>
+      <div>
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#C54A2C" stroke-width="1.2">
+          <path d="M 12 28 Q 18 14 24 28 Q 30 42 36 28"/>
+          <circle cx="18" cy="22" r="1.6" fill="#C54A2C"/>
+          <circle cx="24" cy="28" r="1.6" fill="#C54A2C"/>
+          <circle cx="30" cy="32" r="1.6" fill="#C54A2C"/>
+          <circle cx="36" cy="28" r="1.6" fill="#C54A2C"/>
+        </svg>
+        <h4>Microbiology</h4>
+        <p>Growth kinetics, biofilm formation, and gene expression changes in bacteria and yeasts under microgravity.</p>
+      </div>
+      <div>
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#C54A2C" stroke-width="1.2">
+          <path d="M 24 40 L 24 22"/>
+          <path d="M 24 22 Q 16 14 14 22"/>
+          <path d="M 24 22 Q 32 14 34 22"/>
+          <path d="M 24 28 Q 18 22 16 28"/>
+          <path d="M 24 28 Q 30 22 32 28"/>
+          <ellipse cx="24" cy="40" rx="6" ry="2"/>
+        </svg>
+        <h4>Seeds &amp; plant biology</h4>
+        <p>Germination, growth orientation, hormone signalling, and stress responses in seedlings exposed to microgravity.</p>
+      </div>
+      <div>
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#C54A2C" stroke-width="1.2">
+          <rect x="10" y="18" width="28" height="14"/>
+          <line x1="10" y1="25" x2="38" y2="25"/>
+          <line x1="17" y1="18" x2="17" y2="32"/>
+          <line x1="24" y1="18" x2="24" y2="32"/>
+          <line x1="31" y1="18" x2="31" y2="32"/>
+        </svg>
+        <h4>Advanced materials</h4>
+        <p>Alloy structure, foam morphology, fluidics, and interface phenomena that gravity normally masks on Earth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== QUESTIONS MICROGRAVITY CAN ANSWER ============== -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="meta">
+        <span class="section-num">§ 04 / QUESTIONS</span>
+        <span class="eyebrow">What microgravity can help answer</span>
+      </div>
+      <h2 class="display h2">A short list of questions worth <em>asking before you fly.</em></h2>
+    </div>
+
+    <div class="q-list">
+      <div class="q">
+        <span class="qn">Q · 01</span>
+        <div class="qt">Does the sample behave differently in microgravity than on Earth?</div>
+        <span class="qmark">?</span>
+      </div>
+      <div class="q">
+        <span class="qn">Q · 02</span>
+        <div class="qt">Does the structure, morphology, or growth pattern change?</div>
+        <span class="qmark">?</span>
+      </div>
+      <div class="q">
+        <span class="qn">Q · 03</span>
+        <div class="qt">Does the biological response change — gene expression, kinetics, drug response?</div>
+        <span class="qmark">?</span>
+      </div>
+      <div class="q">
+        <span class="qn">Q · 04</span>
+        <div class="qt">Is the effect strong enough to justify further research?</div>
+        <span class="qmark">?</span>
+      </div>
+      <div class="q">
+        <span class="qn">Q · 05</span>
+        <div class="qt">Can this lead to a better experiment, product, or manufacturing pathway?</div>
+        <span class="qmark">?</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== HONEST POSITIONING ============== -->
+<section class="night">
+  <div class="container">
+    <div class="grid-cols-12" style="align-items: center;">
+      <div style="grid-column: span 5;">
+        <span class="eyebrow"><span class="dot"></span>§ 05 / Position</span>
+        <h2 class="display h2" style="margin-top: 18px;">Microgravity is <em>not magic.</em><br/>It is a research environment.</h2>
+      </div>
+      <div style="grid-column: span 7;">
+        <p class="lede" style="margin-top: 0;">
+          ResearchSat does not claim that every space experiment leads to a new drug, material, or product. Our role is to help clients <em style="font-style: italic; color: var(--accent);">test whether microgravity creates a meaningful difference,</em> generate structured evidence, and decide whether further development is justified.
+        </p>
+        <div class="hair-rule" style="margin: 32px 0;"></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+          <div>
+            <div class="mono" style="color: var(--accent); margin-bottom: 8px;">WE DO</div>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; color: rgba(230,217,184,0.85);">
+              <li>— Design rigorous, falsifiable experiments</li>
+              <li>— Match the science to a flight pathway</li>
+              <li>— Generate structured evidence</li>
+              <li>— Report honestly on what we observe</li>
+            </ul>
+          </div>
+          <div>
+            <div class="mono" style="color: rgba(230,217,184,0.5); margin-bottom: 8px;">WE DON'T</div>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; color: rgba(230,217,184,0.85);">
+              <li>— Promise breakthroughs from a single flight</li>
+              <li>— Run a study where µG isn't likely to matter</li>
+              <li>— Inflate weak signals into headline claims</li>
+              <li>— Skip ground controls or replication</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FINAL CTA ============== -->
+<section style="padding-top: 0;">
+  <div class="container">
+    <div class="cta-block">
+      <div>
+        <span class="eyebrow" style="color: rgba(241,236,226,0.55);"><span class="dot"></span>Apply the science</span>
+        <h2 class="display h2" style="margin-top: 18px; color: var(--paper);">Explore a <em>microgravity study</em> for your system.</h2>
+      </div>
+      <a class="btn" href="contact.html">Book a Discovery Call <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <img src="/src/assets/logo-icon.svg" alt="ResearchSat Logo" style="height: 32px; width: auto;" />
+          <p class="wordmark" style="margin: 0;">ResearchSat<em>.</em></p>
+        </div>
+        <p style="color: rgba(241,236,226,0.7); margin: 0 0 18px 0; max-width: 44ch;">ResearchSat enables pharmaceutical and biotechnology companies to discover, validate, and translate gravity-dependent biological and formulation effects into decision-grade development data.</p>
+        <p class="mono" style="color: rgba(241,236,226,0.45);">ADELAIDE · AUSTRALIA</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="missions.html">Missions</a></li>
+          <li><a href="science.html">Science</a></li>
+          <li><a href="company.html">Company</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#passive">Passive Sample Testing</a></li>
+          <li><a href="services.html#custom">Custom Experiments</a></li>
+          <li><a href="services.html#pharma">Pharma & Biotech</a></li>
+          <li><a href="services.html#bioreactor">Bioreactor Partnership</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="contact.html">hello@researchsat.space</a></li>
+          <li><a href="contact.html">LinkedIn</a></li>
+          <li><a href="contact.html">Start a Project</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ResearchSat Pty Ltd</span>
+      <div class="footer-socials">
+        <a href="https://linkedin.com/company/researchsat" target="_blank" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+        <a href="https://twitter.com/researchsat" target="_blank" aria-label="Twitter / X">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://youtube.com/@researchsat" target="_blank" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
+      <span>RSAT // V.04 — BUILT IN ADELAIDE</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

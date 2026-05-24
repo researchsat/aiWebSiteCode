@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Missions — ResearchSat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="stylesheet" href="/src/styles.css" />
+<style>
+  .mission-card {
+    padding: 32px;
+    border: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    min-height: 380px;
+  }
+  .mission-card .id-strip {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .mission-card .badge {
+    background: var(--accent);
+    color: var(--paper);
+    padding: 3px 8px;
+  }
+  .mission-card .badge.gray { background: var(--ink-4); color: var(--paper); }
+  .mission-card .badge.dark { background: var(--ink); color: var(--paper); }
+  .mission-card h3 {
+    font-family: var(--f-serif);
+    font-weight: 400;
+    font-size: 32px;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin: 0;
+  }
+  .mission-card .duration {
+    font-family: var(--f-serif);
+    font-size: 22px;
+    color: var(--ink-2);
+    font-style: italic;
+    font-weight: 380;
+  }
+  .mission-card p { margin: 0; font-size: 15px; color: var(--ink-2); }
+  .mission-card .specs-mini {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+  .mission-card .specs-mini .k {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .mission-card .specs-mini .v {
+    font-family: var(--f-serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  /* mission row table */
+  .mission-row {
+    display: grid;
+    grid-template-columns: 80px 160px 1fr 200px 140px;
+    gap: 24px;
+    padding: 26px 0;
+    border-top: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .mission-row:last-child { border-bottom: 1px solid var(--rule); }
+  .mission-row .num {
+    font-family: var(--f-serif);
+    font-size: 44px;
+    font-weight: 380;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .mission-row .name {
+    font-family: var(--f-serif);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  .mission-row .desc { color: var(--ink-2); font-size: 15px; }
+  .mission-row .meta { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--ink-3); text-transform: uppercase; }
+  .mission-row .status {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .status.done { color: var(--ink-3); }
+  .status.live { color: var(--accent); }
+  .status.planned { color: var(--ink-4); }
+  @media (max-width: 900px) {
+    .mission-row { grid-template-columns: 60px 1fr; }
+    .mission-row > div:nth-child(n+3) { grid-column: 2; }
+  }
+
+  /* stepper */
+  .stepper {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .stepper > div {
+    background: var(--paper);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 200px;
+  }
+  .stepper .n {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+  }
+  .stepper h4 {
+    font-family: var(--f-serif);
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: -0.015em;
+    margin: 0;
+    line-height: 1.1;
+  }
+  .stepper p { font-size: 13px; color: var(--ink-2); margin: 0; }
+  @media (max-width: 1100px) { .stepper { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { .stepper { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body data-screen-label="03 Missions">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img src="/src/assets/logo-icon.svg" class="brand-mark" alt="ResearchSat Logo" />
+      <span><b>ResearchSat</b><span class="sep"> / </span><small>EST. ADELAIDE</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="missions.html" class="is-current">Missions</a>
+      <a href="science.html">Science</a>
+      <a href="company.html">Company</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="contact.html" class="btn btn-sm">Start a Project <span class="arrow">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-marker">
+    <span>RSAT // 003 — MISSIONS</span>
+    <div class="right">
+      <span>03 PATHWAYS</span>
+      <span>2023 → 2027+</span>
+      <span style="color: var(--accent);">● MISSION 03 PREP</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Mission ops / Suborbital · Orbital · Platform</span>
+        <h1 class="display h1" style="margin-top: 24px;">
+          Microgravity<br/>
+          missions for<br/>
+          research,<br/>
+          validation,<br/>
+          and future<br/>
+          <em>manufacturing.</em>
+        </h1>
+      </div>
+      <div class="hero-meta">
+        <p class="lede" style="margin: 0;">
+          Three mission pathways, designed around how mature the research is — from a first suborbital exposure to a long-duration orbital programme.
+        </p>
+        <div class="hair-rule" style="margin: 8px 0;"></div>
+        <div class="specs" style="border: none;">
+          <div style="padding-left: 0;"><div class="k">µG Floor</div><div class="v">10⁻⁴ G</div></div>
+          <div><div class="k">Window</div><div class="v">3min → 6mo+</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== MISSION PATHWAYS ============== -->
+<section style="border-top: 1px solid var(--rule);">
+  <div class="container">
+    <div class="section-head">
+      <div class="meta">
+        <span class="section-num">§ 02 / PATHWAYS</span>
+        <span class="eyebrow">Three ways to fly</span>
+      </div>
+      <h2 class="display h2">Choose your <em>flight regime.</em></h2>
+    </div>
+
+    <div class="grid-3" style="background: var(--paper); border: 1px solid var(--rule);">
+      <div class="mission-card" style="border: 0;">
+        <div class="id-strip"><span>PATHWAY-01</span><span class="badge">ENTRY</span></div>
+        <h3>Suborbital<br/>Missions.</h3>
+        <p class="duration">3 minutes of microgravity, weeks of preparation.</p>
+        <p>Short-duration microgravity for early-stage validation and payload testing. Ideal for first comparisons, sample exposure, and feasibility studies.</p>
+        <div class="specs-mini">
+          <div><div class="k">Apogee</div><div class="v">~250 km</div></div>
+          <div><div class="k">µG Window</div><div class="v">~3 min</div></div>
+        </div>
+      </div>
+      <div class="mission-card" style="border: 0;">
+        <div class="id-strip"><span>PATHWAY-02</span><span class="badge dark">PRIMARY</span></div>
+        <h3>ISS / Orbital<br/>Missions.</h3>
+        <p class="duration">Days to months in low Earth orbit.</p>
+        <p>Longer-duration exposure and biological research opportunities on the ISS and partnered orbital platforms — for instrumented experiments and time-resolved studies.</p>
+        <div class="specs-mini">
+          <div><div class="k">Altitude</div><div class="v">~408 km</div></div>
+          <div><div class="k">Duration</div><div class="v">Days–Months</div></div>
+        </div>
+      </div>
+      <div class="mission-card" style="border: 0;">
+        <div class="id-strip"><span>PATHWAY-03</span><span class="badge gray">ROADMAP</span></div>
+        <h3>Space Bioreactor<br/>Missions.</h3>
+        <p class="duration">Repeatable, controlled orbital biology.</p>
+        <p>Controlled orbital systems for advanced research and manufacturing development. ADI-Lab and the ResearchSat Space Bioreactor unlock the next generation of in-space biology.</p>
+        <div class="specs-mini">
+          <div><div class="k">Status</div><div class="v">In Development</div></div>
+          <div><div class="k">First Flight</div><div class="v">2027+</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== MISSION TIMELINE ============== -->
+<section class="night">
+  <div class="container">
+    <div class="section-head">
+      <div class="meta">
+        <span class="section-num">§ 03 / TIMELINE</span>
+        <span class="eyebrow"><span class="dot"></span>Mission history & roadmap</span>
+      </div>
+      <h2 class="display h2">Five missions on the manifest — <em>past, present, future.</em></h2>
+    </div>
+
+    <div style="border-top: 1px solid rgba(230,217,184,0.2); border-bottom: 1px solid rgba(230,217,184,0.2);">
+      <div class="mission-row" style="border-color: rgba(230,217,184,0.2); padding: 32px 0;">
+        <div class="num">01</div>
+        <div>
+          <div class="name" style="color: var(--signal);">Suborbital demonstration</div>
+          <div class="meta" style="margin-top: 6px;">2023 · MISSION 01</div>
+        </div>
+        <div class="desc" style="color: rgba(230,217,184,0.78);">First ResearchSat suborbital mission — proving payload integration, recovery, and end-to-end mission operations.</div>
+        <div class="meta">SUBORBITAL · ~250 KM</div>
+        <div class="status done" style="color: rgba(230,217,184,0.55);">● COMPLETED</div>
+      </div>
+
+      <div class="mission-row" style="border-color: rgba(230,217,184,0.2); padding: 32px 0;">
+        <div class="num">02</div>
+        <div>
+          <div class="name" style="color: var(--signal);">Client &amp; internal experiments</div>
+          <div class="meta" style="margin-top: 6px;">2024 · MISSION 02</div>
+        </div>
+        <div class="desc" style="color: rgba(230,217,184,0.78);">Second suborbital mission carrying paying client payloads alongside internal ResearchSat experiments. Demonstrated commercial sample-flight pathway.</div>
+        <div class="meta">SUBORBITAL · ~250 KM</div>
+        <div class="status done" style="color: rgba(230,217,184,0.55);">● COMPLETED</div>
+      </div>
+
+      <div class="mission-row" style="border-color: rgba(230,217,184,0.2); padding: 32px 0;">
+        <div class="num" style="color: var(--accent);">03</div>
+        <div>
+          <div class="name" style="color: var(--signal);">Upcoming suborbital mission</div>
+          <div class="meta" style="margin-top: 6px; color: var(--accent);">2026 · MISSION 03 · ACCEPTING</div>
+        </div>
+        <div class="desc" style="color: rgba(230,217,184,0.78);">Third suborbital mission — accepting passive samples and custom payload submissions. Expanded instrumentation envelope and improved return logistics.</div>
+        <div class="meta">SUBORBITAL · ~250 KM</div>
+        <div class="status live">◐ IN PREPARATION</div>
+      </div>
+
+      <div class="mission-row" style="border-color: rgba(230,217,184,0.2); padding: 32px 0;">
+        <div class="num" style="color: rgba(230,217,184,0.4);">04</div>
+        <div>
+          <div class="name" style="color: rgba(230,217,184,0.7);"><em style="font-style: italic;">ISS / orbital pathway</em></div>
+          <div class="meta" style="margin-top: 6px; color: rgba(230,217,184,0.5);">2027 · MISSION 04</div>
+        </div>
+        <div class="desc" style="color: rgba(230,217,184,0.6);">First ResearchSat orbital pathway — long-duration exposure on the ISS or partnered platform. Initial customer studies in formulation and cell biology.</div>
+        <div class="meta" style="color: rgba(230,217,184,0.5);">ORBITAL · ~408 KM</div>
+        <div class="status planned" style="color: rgba(230,217,184,0.45);">○ PLANNED</div>
+      </div>
+
+      <div class="mission-row" style="border-color: rgba(230,217,184,0.2); padding: 32px 0;">
+        <div class="num" style="color: rgba(230,217,184,0.4);">05</div>
+        <div>
+          <div class="name" style="color: rgba(230,217,184,0.7);"><em style="font-style: italic;">ADI-Lab &amp; Space Bioreactor</em></div>
+          <div class="meta" style="margin-top: 6px; color: rgba(230,217,184,0.5);">2027+ · FUTURE</div>
+        </div>
+        <div class="desc" style="color: rgba(230,217,184,0.6);">Dedicated ResearchSat orbital research system. Repeatable instrumented biology, controlled environments, and a platform for in-space manufacturing R&amp;D.</div>
+        <div class="meta" style="color: rgba(230,217,184,0.5);">ORBITAL PLATFORM</div>
+        <div class="status planned" style="color: rgba(230,217,184,0.45);">○ DEVELOPMENT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== WHAT HAPPENS DURING A MISSION ============== -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="meta">
+        <span class="section-num">§ 04 / OPS</span>
+        <span class="eyebrow">What happens during a mission</span>
+      </div>
+      <h2 class="display h2">From research objective to <em>returned report.</em></h2>
+    </div>
+
+    <div class="stepper">
+      <div>
+        <div class="n">T − ∞</div>
+        <h4>Research objective</h4>
+        <p>Client sends the question they want to answer and the system they want to study.</p>
+      </div>
+      <div>
+        <div class="n">T − 6mo</div>
+        <h4>Payload pathway</h4>
+        <p>ResearchSat selects a mission, prepares the payload pathway, and signs the project plan.</p>
+      </div>
+      <div>
+        <div class="n">T − 4w</div>
+        <h4>Integration</h4>
+        <p>Samples or experiment hardware are integrated into the flight payload at the launch site.</p>
+      </div>
+      <div>
+        <div class="n">T − 0</div>
+        <h4>Mission launched</h4>
+        <p>Launch and microgravity exposure — telemetry where available, recovery where applicable.</p>
+      </div>
+      <div>
+        <div class="n">T + 1w</div>
+        <h4>Return &amp; data</h4>
+        <p>Data and / or samples are returned to the client or to a partner analytical lab.</p>
+      </div>
+      <div>
+        <div class="n">T + 4w</div>
+        <h4>Report &amp; next steps</h4>
+        <p>Structured report and a recommendation for the next phase of research.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FINAL CTA ============== -->
+<section style="padding-top: 0;">
+  <div class="container">
+    <div class="cta-block accent">
+      <div>
+        <span class="eyebrow" style="color: rgba(20,19,15,0.65);"><span class="dot" style="background: var(--ink);"></span>Mission 03 — accepting payloads</span>
+        <h2 class="display h2" style="margin-top: 18px; color: var(--paper);">Plan your <em style="color: var(--ink);">mission.</em></h2>
+      </div>
+      <a class="btn" href="contact.html">Reserve a Sample Slot <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <img src="/src/assets/logo-icon.svg" alt="ResearchSat Logo" style="height: 32px; width: auto;" />
+          <p class="wordmark" style="margin: 0;">ResearchSat<em>.</em></p>
+        </div>
+        <p style="color: rgba(241,236,226,0.7); margin: 0 0 18px 0; max-width: 44ch;">ResearchSat enables pharmaceutical and biotechnology companies to discover, validate, and translate gravity-dependent biological and formulation effects into decision-grade development data.</p>
+        <p class="mono" style="color: rgba(241,236,226,0.45);">ADELAIDE · AUSTRALIA</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="missions.html">Missions</a></li>
+          <li><a href="science.html">Science</a></li>
+          <li><a href="company.html">Company</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#passive">Passive Sample Testing</a></li>
+          <li><a href="services.html#custom">Custom Experiments</a></li>
+          <li><a href="services.html#pharma">Pharma & Biotech</a></li>
+          <li><a href="services.html#bioreactor">Bioreactor Partnership</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="contact.html">hello@researchsat.space</a></li>
+          <li><a href="contact.html">LinkedIn</a></li>
+          <li><a href="contact.html">Start a Project</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ResearchSat Pty Ltd</span>
+      <div class="footer-socials">
+        <a href="https://linkedin.com/company/researchsat" target="_blank" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+        <a href="https://twitter.com/researchsat" target="_blank" aria-label="Twitter / X">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://youtube.com/@researchsat" target="_blank" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
+      <span>RSAT // V.04 — BUILT IN ADELAIDE</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

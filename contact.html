@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Contact — ResearchSat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="stylesheet" href="/src/styles.css" />
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: clamp(28px, 4vw, 80px);
+    align-items: start;
+  }
+  @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  .submit-bar {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px;
+    background: var(--ink);
+    color: var(--paper);
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .submit-bar .note {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: rgba(241,236,226,0.55);
+    text-transform: uppercase;
+  }
+  .submit-bar .btn {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+  }
+  .submit-bar .btn:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+  .alt-card {
+    border: 1px solid var(--rule);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--paper);
+  }
+  .alt-card .k {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+  }
+  .alt-card .v {
+    font-family: var(--f-serif);
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+  .alt-card a { color: var(--ink); border-bottom: 1px solid var(--rule); padding-bottom: 1px; }
+  .alt-card a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* form-grid 3 columns override for top fields */
+  .form-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+  .form-grid-3 .form-field {
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (max-width: 700px) {
+    .form-grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-screen-label="06 Contact">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img src="/src/assets/logo-icon.svg" class="brand-mark" alt="ResearchSat Logo" />
+      <span><b>ResearchSat</b><span class="sep"> / </span><small>EST. ADELAIDE</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="missions.html">Missions</a>
+      <a href="science.html">Science</a>
+      <a href="company.html">Company</a>
+      <a href="contact.html" class="is-current">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#form" class="btn btn-sm">Start a Project <span class="arrow">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-marker">
+    <span>RSAT // 006 — CONTACT</span>
+    <div class="right">
+      <span>RESPONSE &lt; 48H</span>
+      <span>NDA AVAILABLE</span>
+      <span style="color: var(--accent);">● ENQUIRIES OPEN</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="padding-bottom: 80px;">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Project enquiry form</span>
+        <h1 class="display h1" style="margin-top: 24px;">
+          Start your<br/>
+          microgravity<br/>
+          <em>research project.</em>
+        </h1>
+        <div class="hero-cta-row">
+          <a href="#form" class="btn">Project enquiry form <span class="arrow">↓</span></a>
+          <a href="#alt" class="btn btn-ghost">Other ways to reach us</a>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div style="margin-bottom: 24px; text-align: left;">
+          <img src="/src/assets/ResearchSatLogo.png" alt="ResearchSat Branding Logo" style="max-height: 48px; width: auto;" />
+        </div>
+        <p class="lede" style="margin: 0;">
+          Tell us what you want to study. We will help identify the right experiment pathway — passive sample testing, custom experiment, pharma study, or platform partnership.
+        </p>
+        <div class="hair-rule" style="margin: 8px 0;"></div>
+        <p class="mono" style="margin: 0;">Adelaide · Australia · UTC+9:30</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FORM ============== -->
+<section id="form" style="border-top: 1px solid var(--rule); padding-top: clamp(56px, 7vw, 100px);">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- left summary -->
+      <div>
+        <span class="section-num">§ 02 / ENQUIRY</span>
+        <h2 class="display h2" style="margin-top: 18px;">Project enquiry <em>form.</em></h2>
+        <p class="body" style="margin-top: 20px; max-width: 36ch;">
+          Fields marked are simple by design — we want enough to triage your enquiry, not enough to slow you down. You'll hear from a real person, usually within 48 hours.
+        </p>
+        <div class="hair-rule" style="margin: 28px 0;"></div>
+        <ul class="t-list" style="font-size: 14px;">
+          <li><span class="idx">01</span><span>Send the form</span></li>
+          <li><span class="idx">02</span><span>We review &amp; reply within 48 hours</span></li>
+          <li><span class="idx">03</span><span>30-minute discovery call</span></li>
+          <li><span class="idx">04</span><span>Proposal &amp; mission pathway</span></li>
+        </ul>
+      </div>
+
+      <!-- right form -->
+      <form onsubmit="event.preventDefault(); document.getElementById('thanks').style.display='block'; this.style.display='none';">
+        <!-- name / email / org row -->
+        <div class="form-grid-3">
+          <div class="form-field">
+            <label>Name *</label>
+            <input type="text" required placeholder="Dr. Jane Smith" />
+          </div>
+          <div class="form-field">
+            <label>Email *</label>
+            <input type="email" required placeholder="jane@lab.org" />
+          </div>
+          <div class="form-field">
+            <label>Organisation</label>
+            <input type="text" placeholder="University / Company" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Role</label>
+            <input type="text" placeholder="Principal investigator, R&D lead, etc." />
+          </div>
+          <div class="form-field">
+            <label>Research area</label>
+            <input type="text" placeholder="Protein crystallisation, organoids, fluidics…" />
+          </div>
+
+          <div class="form-field full">
+            <label>What do you want to test?</label>
+            <textarea placeholder="Describe the sample, the question you want answered, and what 'a meaningful result' would look like for your team."></textarea>
+          </div>
+
+          <div class="form-field">
+            <label>Preferred pathway</label>
+            <select>
+              <option>Not sure yet — recommend a pathway</option>
+              <option>Passive sample testing</option>
+              <option>Custom experiment</option>
+              <option>Pharma / biotech study</option>
+              <option>Platform partnership</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Timeline</label>
+            <select>
+              <option>Exploring options</option>
+              <option>Within 6 months</option>
+              <option>Within 12 months</option>
+              <option>12–24 months</option>
+              <option>Long-term programme</option>
+            </select>
+          </div>
+
+          <div class="form-field full">
+            <label>Anything else we should know?</label>
+            <textarea placeholder="Confidentiality requirements, grant context, existing collaborators, prior microgravity work…"></textarea>
+          </div>
+
+          <div class="submit-bar">
+            <span class="note">We reply within 48 hours · NDA available on request</span>
+            <button type="submit" class="btn">Submit Project Enquiry <span class="arrow">→</span></button>
+          </div>
+        </div>
+
+        <div id="thanks" style="display:none; margin-top: 28px; padding: 28px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--paper));">
+          <div class="mono" style="color: var(--accent); margin-bottom: 6px;">● RECEIVED · RSAT-ENQ-2026-0XXX</div>
+          <div style="font-family: var(--f-serif); font-size: 22px; font-weight: 400; letter-spacing: -0.015em;">Thanks — your enquiry is in our queue. A real person will be in touch within 48 hours.</div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ALT CONTACT ============== -->
+<section id="alt" style="background: var(--paper-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);">
+  <div class="container">
+    <div class="section-head">
+      <div class="meta">
+        <span class="section-num">§ 03 / ALTERNATIVE</span>
+        <span class="eyebrow">Other ways to reach us</span>
+      </div>
+      <h2 class="display h2">Prefer email? <em>Same response,</em> different channel.</h2>
+    </div>
+
+    <div class="grid-3">
+      <div class="alt-card">
+        <span class="k">Email</span>
+        <p class="v"><a href="mailto:hello@researchsat.space">hello@researchsat.space</a></p>
+        <p class="small" style="margin-top: 8px;">General enquiries, project proposals, partnership outreach.</p>
+      </div>
+      <div class="alt-card">
+        <span class="k">LinkedIn</span>
+        <p class="v"><a href="#">/company/researchsat</a></p>
+        <p class="small" style="margin-top: 8px;">Follow for mission updates and new payload campaigns.</p>
+      </div>
+      <div class="alt-card">
+        <span class="k">Location</span>
+        <p class="v">Adelaide, Australia</p>
+        <p class="small" style="margin-top: 8px;">UTC+9:30. Site visits by appointment. Lat −34.92° / Lon 138.60°.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FINAL CTA ============== -->
+<section style="padding-top: clamp(60px, 8vw, 100px); padding-bottom: clamp(80px, 10vw, 140px);">
+  <div class="container">
+    <div style="text-align: center; max-width: 880px; margin: 0 auto;">
+      <span class="eyebrow"><span class="dot"></span>One last orbit</span>
+      <h2 class="display h2" style="margin-top: 20px;">If gravity changes <em>your science,</em><br/>we'll help you fly it.</h2>
+      <div style="margin-top: 36px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <a class="btn" href="#form">Start a Project <span class="arrow">↑</span></a>
+        <a class="btn btn-ghost" href="missions.html">View Missions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <img src="/src/assets/logo-icon.svg" alt="ResearchSat Logo" style="height: 32px; width: auto;" />
+          <p class="wordmark" style="margin: 0;">ResearchSat<em>.</em></p>
+        </div>
+        <p style="color: rgba(241,236,226,0.7); margin: 0 0 18px 0; max-width: 44ch;">ResearchSat enables pharmaceutical and biotechnology companies to discover, validate, and translate gravity-dependent biological and formulation effects into decision-grade development data.</p>
+        <p class="mono" style="color: rgba(241,236,226,0.45);">ADELAIDE · AUSTRALIA</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="missions.html">Missions</a></li>
+          <li><a href="science.html">Science</a></li>
+          <li><a href="company.html">Company</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#passive">Passive Sample Testing</a></li>
+          <li><a href="services.html#custom">Custom Experiments</a></li>
+          <li><a href="services.html#pharma">Pharma & Biotech</a></li>
+          <li><a href="services.html#bioreactor">Bioreactor Partnership</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="contact.html">hello@researchsat.space</a></li>
+          <li><a href="contact.html">LinkedIn</a></li>
+          <li><a href="contact.html">Start a Project</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ResearchSat Pty Ltd</span>
+      <div class="footer-socials">
+        <a href="https://linkedin.com/company/researchsat" target="_blank" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+        <a href="https://twitter.com/researchsat" target="_blank" aria-label="Twitter / X">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://youtube.com/@researchsat" target="_blank" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
+      <span>RSAT // V.04 — BUILT IN ADELAIDE</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
